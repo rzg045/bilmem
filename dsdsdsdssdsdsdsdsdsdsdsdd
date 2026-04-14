@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff00;
+      font-family: monospace;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+<pre id="screen"></pre>
+
+<script>
+const lines = [
+  "Connecting to system...",
+  "Bypassing security layers...",
+  "Access granted ✔",
+  "Loading files...",
+  "Done."
+];
+
+let i = 0;
+const screen = document.getElementById("screen");
+
+function printLine() {
+  if (i < lines.length) {
+    screen.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(printLine, 700);
+  }
+}
+
+printLine();
+</script>
+</body>
+</html>
